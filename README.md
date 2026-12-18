@@ -1,16 +1,31 @@
-## Hi there 👋
+# Glib Shchur
 
-<!--
-**glibshchur/glibshchur** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Senior AI Engineer.** I build LLM agents, RAG and the evals that show whether they work, and I run them in production.
+PhD candidate in AI Systems at Lviv Polytechnic. Based in Lviv, Ukraine; I work remotely with US and EU product teams.
 
-Here are some ideas to get you started:
+## What I work on
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **Agents with tool use.** I built Compass, a Claude tool-use agent that searches a scored catalog of 10,000+ companies in plain English, researches them live and writes cited briefs. Strict tool schemas and forced tool choice stopped it from inventing filters, and a 22-scenario eval that runs every night checked the fix.
+- **LLM extraction you can trust.** For public court records across 28 jurisdictions in 12 states, a rule-based parser goes first and owns the structure. The model fills only the gaps, through schema-constrained output, and every citation it returns is validated. An empty field beats a wrong one.
+- **Running agents in production.** About 300 customer agent instances on 7 Kubernetes clusters, with staged releases, a rollback for every change, and 40% less cost per instance after resizing to measured use.
+- **Before LLMs:** computer vision. On-device people counting on NVIDIA Jetson (TensorRT, custom CUDA kernels), +36% detection accuracy.
+
+Client code stays private. The repos below are my own, built on public data, with the numbers in their READMEs.
+
+## Featured
+
+| Repo | What it shows |
+|---|---|
+| [**gatekeeper-rag**](https://github.com/glibshchur/gatekeeper-rag) | Permission-aware enterprise RAG. Authorization is enforced by PostgreSQL row-level security inside the vector scan, not in app code. 0 leaks across 360 adversarial probes, checked against an independent policy implementation; nDCG@10 0.793 on 58 hand-written questions. Ships an MCP server for Claude Code. |
+| [**fieldnote**](https://github.com/glibshchur/fieldnote) | Multimodal RAG for HVAC field technicians: answers from manual charts, wiring diagrams, job-site photos and recorded support calls. On a 40-question eval it scores 0.75 answer accuracy against 0.38 for a caption-only baseline, and the README says where captions still win. |
+
+## Stack
+
+- **AI:** Claude API (tool use) · MCP · RAG · LLM evaluation · OpenAI · Bedrock · PyTorch
+- **Backend:** Python · TypeScript · FastAPI · NestJS · .NET · PostgreSQL (pgvector) · Redis · MongoDB
+- **Frontend:** React · Next.js
+- **Infra:** AWS (ECS) · Kubernetes (Helm, Rancher) · Docker · GitHub Actions
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/glibshchur)

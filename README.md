@@ -10,21 +10,22 @@ PhD candidate in AI Systems at Lviv Polytechnic. Based in Lviv, Ukraine; I work 
 - **Running agents in production.** About 300 customer agent instances on 7 Kubernetes clusters, with staged releases, a rollback for every change, and 40% less cost per instance after resizing to measured use.
 - **Before LLMs:** computer vision. On-device people counting on NVIDIA Jetson (TensorRT, custom CUDA kernels), +36% detection accuracy.
 
-Client code stays private. The repos below are my own, built on public data, with the numbers in their READMEs.
+Client code stays private. The repos below are my own, built on public or synthetic data, with the numbers in their READMEs.
 
 ## Featured
 
 | Repo | What it shows |
 |---|---|
 | [**gatekeeper-rag**](https://github.com/glibshchur/gatekeeper-rag) | Permission-aware enterprise RAG. Authorization is enforced by PostgreSQL row-level security inside the vector scan, not in app code. 0 leaks across 360 adversarial probes, checked against an independent policy implementation; nDCG@10 0.793 on 58 hand-written questions. Ships an MCP server for Claude Code. |
+| [**casefile-claims-orchestration**](https://github.com/glibshchur/casefile-claims-orchestration) | Multi-agent claims triage on synthetic insurance claims: a supervisor in plain code and three LangGraph agents with typed handoffs, a hard cost ceiling per claim, replay from snapshots, and a person approving every payout. 29 of 30 test claims right at $0.0039 each, and the README says where a single prompt does nearly as well. You can try it without an API key. |
 | [**fieldnote**](https://github.com/glibshchur/fieldnote) | Multimodal RAG for HVAC field technicians: answers from manual charts, wiring diagrams, job-site photos and recorded support calls. On a 40-question eval it scores 0.75 answer accuracy against 0.38 for a caption-only baseline, and the README says where captions still win. |
 
 ## Stack
 
-- **AI:** Claude API (tool use) · MCP · RAG · LLM evaluation · OpenAI · Bedrock · PyTorch
+- **AI:** Claude API (tool use) · MCP · LangGraph · RAG · LLM evaluation · OpenAI · Gemini · Bedrock · PyTorch
 - **Backend:** Python · TypeScript · FastAPI · NestJS · .NET · PostgreSQL (pgvector) · Redis · MongoDB
 - **Frontend:** React · Next.js
-- **Infra:** AWS (ECS) · Kubernetes (Helm, Rancher) · Docker · GitHub Actions
+- **Infra:** AWS (ECS) · Kubernetes (Helm, Rancher) · Docker · GitHub Actions · OpenTelemetry
 
 ## Contact
 
